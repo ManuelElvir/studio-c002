@@ -293,8 +293,8 @@ const tcMat=M(0xB5755A,.9);
 function miniLamp(x,y,z,g){C(x,z,.05,y,y+.025,mat.oak,g,20);C(x,z,.008,y+.025,y+.17,mat.oak,g,8);const d=new THREE.Mesh(new THREE.SphereGeometry(.09,24,12,0,Math.PI*2,0,Math.PI/2),tcMat);d.position.set(x,y+.14,z);d.castShadow=true;g.add(d);S(x,y+.15,z,.03,.03,.03,mat.lamp,g);}
 const lampL=new THREE.PointLight(0xFFD49A,.35,3.2,2);scene.add(lampL);const lampR=new THREE.PointLight(0xFFD49A,.35,3.2,2);scene.add(lampR);
 /* Table d'appoint en C côté pièce, près de la tête : pied sous le lit, plateau au-dessus du matelas */
-B(4.55,4.85,0,.025,1.12,1.54,mat.oak);B(4.66,4.74,.025,.62,1.50,1.54,mat.oak);B(4.55,4.85,.62,.65,1.18,1.54,mat.oak);
-miniLamp(4.70,.65,1.32,scene);lampL.position.set(4.70,.77,1.32);lampR.position.set(4.20,.9,1.0);
+B(4.79,5.09,0,.025,1.12,1.54,mat.oak);B(4.90,4.98,.025,.62,1.50,1.54,mat.oak);B(4.79,5.09,.62,.65,1.18,1.54,mat.oak);
+miniLamp(4.94,.65,1.32,scene);lampL.position.set(4.94,.77,1.32);lampR.position.set(4.20,.9,1.0);
 mat.lamp.side=THREE.DoubleSide;
 const ARC_BED=-2.83,ARC_CHAIR=-0.98,ARC_R=.66;let arcTarget=ARC_BED;
 
@@ -304,7 +304,7 @@ const arcShade=new THREE.Mesh(new THREE.SphereGeometry(.15,32,16,0,Math.PI*2,0,M
 const arcHitBox=new THREE.Mesh(new THREE.SphereGeometry(.32,12,8),new THREE.MeshBasicMaterial({visible:false}));arcHitBox.position.set(ARC_R,1.5,0);arc.add(arcHitBox);
 const floorL=new THREE.PointLight(0xFFCF8F,.3,4.5,2);floorL.position.set(ARC_R,1.38,0);arc.add(floorL);
 scene.remove(arc);
-B(3.15,4.95,.004,.016,.78,1.56,mat.rugBed,scene,false);
+B(3.25,4.75,.004,.016,1.30,1.88,mat.rugBed,scene,false);
 
 function booksX(x0,x1,y,z0,z1){let x=x0,i=0;while(x<x1-.03){const w=.025+Math.random()*.02,h=.18+Math.random()*.12;B(x,x+w,y,y+h,z0,z1,bookCols[(i++)%bookCols.length]);x+=w+.004;}}
 function booksZ(z0,z1,y,x0,x1,parent){let z=z0,i=3;while(z<z1-.03){const w=.025+Math.random()*.02,h=.16+Math.random()*.1;B(x0,x1,y,y+h,z,z+w,bookCols[(i++)%bookCols.length],parent);z+=w+.004;}}
@@ -321,30 +321,28 @@ const tvTex=film.clone();tvTex.needsUpdate=true;tvTex.repeat.set(.96,.69);tvTex.
 screenMat.map=tvTex;screenMat.emissiveMap=tvTex;
 /* Coin nuit : 3 perches sol-plafond (sans perçage), écran déroulant 152 cm au pied du lit,
    rideau en lin d'intimité le long du lit, projecteur sur la perche côté tête de lit (~1,70 m) */
-/* Poteaux en bois 45 × 45 tenus par pression sol-plafond (patins caoutchouc), traverse vissée en haut :
-   le carter de l'écran manuel pend à la traverse par ses 2 œillets sur 2 crochets. */
-const padMat=M(0x4A4A4C,.8);
-[[3.02,.0475],[3.02,1.60],[4.95,1.60]].forEach(([x,z])=>{B(x-.0225,x+.0225,.02,H-.03,z-.0225,z+.0225,mat.oak);B(x-.03,x+.03,0,.02,z-.03,z+.03,padMat);B(x-.03,x+.03,H-.03,H,z-.03,z+.03,padMat);});
-B(2.9975,3.0425,2.26,2.31,.07,1.5775,mat.oak);
-[.22,1.42].forEach(z=>{C(3.02,z,.004,2.19,2.26,mat.chrome,scene,8);});
-B(2.99,3.05,2.10,2.19,.09,1.55,mat.white);
-const scr=new THREE.Group();scr.position.set(3.035,2.10,.82);scene.add(scr);
-const clothG=new THREE.PlaneGeometry(1.52,1.08);clothG.translate(0,-.54,0);
+/* Coin nuit, version plafond (quelques trous rebouchables) : écran manuel 152 cm accroché au plafond au pied du lit,
+   rail VIDGA au plafond pour le rideau en lin, projecteur sur support plafond au-dessus de la tête de lit, dans l'axe de l'écran */
+[.22,1.42].forEach(z=>{B(3.00,3.04,H-.012,H,z-.03,z+.03,mat.white);C(3.02,z,.004,2.45,H-.012,mat.chrome,scene,8);});
+B(2.99,3.05,2.36,2.45,.09,1.55,mat.white);
+const scr=new THREE.Group();scr.position.set(3.035,2.36,.82);scene.add(scr);
+const clothG=new THREE.PlaneGeometry(1.52,1.30);clothG.translate(0,-.65,0);
 const cloth=new THREE.Mesh(clothG,M(0xF4F3EF,.9,0,{side:THREE.DoubleSide}));cloth.rotation.y=Math.PI/2;cloth.castShadow=true;scr.add(cloth);
-const imgG=new THREE.PlaneGeometry(1.48,.83);imgG.translate(0,-.635,0);
+const imgG=new THREE.PlaneGeometry(1.48,.83);imgG.translate(0,-.855,0);
 const img=new THREE.Mesh(imgG,screenMat);img.rotation.y=Math.PI/2;img.position.x=.003;scr.add(img);
-B(-.012,.012,-1.10,-1.07,-.77,.77,mat.black,scr);
-B(3.0425,4.9275,2.27,2.31,1.585,1.615,mat.oak);
-const linMat=M(0xE6DCC8,1,0,{side:THREE.DoubleSide});const PSPAN=1.89;
-const priv=new THREE.Mesh(curtainGeo(PSPAN,2.26),linMat);priv.position.set(4.93,.02,1.60);priv.rotation.y=Math.PI;priv.castShadow=true;scene.add(priv);
-B(4.79,5.03,1.63,1.65,1.36,1.60,mat.oak);B(4.81,5.01,1.65,1.73,1.39,1.57,M(0x3A3B3E,.5,.2));
-C(4.81,1.48,.025,1.69,1.69,mat.black,scene,12);
+B(-.012,.012,-1.32,-1.29,-.77,.77,mat.black,scr);
+B(3.02,5.15,H-.025,H,1.885,1.915,mat.white);
+const linMat=M(0xE6DCC8,1,0,{side:THREE.DoubleSide});const PSPAN=2.11;
+const priv=new THREE.Mesh(curtainGeo(PSPAN,2.44),linMat);priv.position.set(3.04,.02,1.90);priv.rotation.y=0;priv.castShadow=true;scene.add(priv);
+C(4.86,.82,.045,H-.01,H,mat.white,scene,20);C(4.86,.82,.012,2.31,H-.01,mat.white,scene,10);
+B(4.75,4.97,2.23,2.31,.70,.94,M(0x3A3B3E,.5,.2));B(4.74,4.75,2.25,2.29,.78,.86,mat.black);
 const screenLight=new THREE.PointLight(0x9FB0FF,0,3.5,2);screenLight.position.set(3.4,1.3,.82);scene.add(screenLight);
-const projL=new THREE.SpotLight(0xFFFFFF,0,3,.42,.5,2);projL.position.set(4.80,1.69,1.48);projL.target.position.set(3.04,1.55,.82);scene.add(projL,projL.target);
-C(3.0,2.02,.05,H-.02,H,mat.white,scene,20);C(3.0,2.02,.004,2.44,H-.02,mat.white,scene,6);
-const lantern=new THREE.Mesh(new THREE.SphereGeometry(.22,32,20),mat.lamp);lantern.scale.y=.92;lantern.position.set(3.0,2.24,2.02);scene.add(lantern);
-for(let i=-3;i<=3;i++){const rib=new THREE.Mesh(new THREE.TorusGeometry(Math.sqrt(.0484-Math.pow(i*.055,2)),.0015,4,40),mat.seam);rib.rotation.x=Math.PI/2;rib.position.set(3.0,2.24+i*.055*.92,2.02);scene.add(rib);}
-const lanternL=new THREE.PointLight(0xFFE2B8,.3,5,2);lanternL.position.set(3.0,2.10,2.02);scene.add(lanternL);
+const projL=new THREE.SpotLight(0xFFFFFF,0,3,.42,.5,2);projL.position.set(4.73,2.27,.82);projL.target.position.set(3.04,1.50,.82);scene.add(projL,projL.target);
+/* boule en papier : le fil part du point lumineux et passe par un petit crochet au plafond, 30 cm côté pièce, pour ne pas toucher le rideau */
+C(3.0,2.02,.05,H-.02,H,mat.white,scene,20);B(2.998,3.002,H-.012,H-.008,2.02,2.36,mat.white);C(3.0,2.36,.012,H-.02,H,mat.chrome,scene,10);C(3.0,2.36,.004,2.39,H-.02,mat.white,scene,6);
+const lantern=new THREE.Mesh(new THREE.SphereGeometry(.22,32,20),mat.lamp);lantern.scale.y=.92;lantern.position.set(3.0,2.17,2.36);scene.add(lantern);
+for(let i=-3;i<=3;i++){const rib=new THREE.Mesh(new THREE.TorusGeometry(Math.sqrt(.0484-Math.pow(i*.055,2)),.0015,4,40),mat.seam);rib.rotation.x=Math.PI/2;rib.position.set(3.0,2.17+i*.055*.92,2.36);scene.add(rib);}
+const lanternL=new THREE.PointLight(0xFFE2B8,.3,5,2);lanternL.position.set(3.0,2.03,2.36);scene.add(lanternL);
 
 /* ---------- Repas ---------- */
 const _n1=scene.children.length;
@@ -365,21 +363,25 @@ const pend=new THREE.PointLight(0xFFD49A,.45,4,2);pend.position.set(2.05,1.42,3.
 const kitL=new THREE.SpotLight(0xFFD49A,.3,3,Math.PI/4,.7,2);kitL.position.set(2.05,1.45,3.30);kitL.target.position.set(2.05,0,3.30);scene.add(kitL,kitL.target);
 scene.children.slice(_n1).forEach(o=>{o.position.x+=1.95;o.position.z+=.15;});
 
-/* ---------- Meuble robot aspirateur (Vicco, 50 × 67,5 × 50) contre la cloison au bout du placard coulissant,
-   station Xiaomi X20+ dedans, imprimante 3D Bambu Lab A1 mini posée dessus ---------- */
+/* ---------- Meuble robot aspirateur Vicco coloris chêne (~50 × 50 × 67,5) contre la cloison au bout du placard coulissant :
+   station Xiaomi X20+ derrière la porte (réservoirs accessibles par l'avant), robot dans la niche ouverte du bas,
+   plateau à rebord sur le dessus avec l'imprimante 3D Bambu Lab A1 mini ---------- */
 {
-const prt=M(0xD3D4D6,.55,.1),prtD=M(0x4A4C50,.5,.15),fil=M(0xB5755A,.7);
-B(1.12,1.62,0,.675,2.18,2.68,mat.white);
-B(1.135,1.605,.02,.66,2.68,2.684,M(0xF2F1ED,.8));
-B(1.17,1.57,.012,.115,2.684,2.687,mat.black,scene,false);
-B(1.575,1.585,.40,.50,2.684,2.70,mat.oak);
-B(1.195,1.545,.675,.735,2.24,2.555,prt);
-B(1.43,1.52,.70,.725,2.555,2.558,mat.screen,scene,false);
-B(1.30,1.44,.735,.745,2.31,2.49,prtD);B(1.265,1.475,.745,.755,2.295,2.505,mat.black);
-B(1.205,1.25,.735,1.04,2.245,2.30,prt);
-B(1.205,1.49,.99,1.04,2.245,2.30,prt);
-B(1.33,1.40,.90,1.01,2.30,2.355,prtD);
-const sp=new THREE.Mesh(new THREE.CylinderGeometry(.10,.10,.065,32),fil);sp.rotation.z=Math.PI/2;sp.position.set(1.23,1.15,2.32);sp.castShadow=true;scene.add(sp);
+const prt=M(0xD3D4D6,.55,.1),prtD=M(0x4A4C50,.5,.15),fil=M(0xB5755A,.7),oakV=M(0xC9A272,.75);
+B(1.12,1.14,0,.675,2.18,2.68,oakV);B(1.60,1.62,0,.675,2.18,2.68,oakV);B(1.14,1.60,0,.62,2.18,2.20,oakV);
+B(1.14,1.60,.27,.33,2.64,2.68,oakV);B(1.14,1.60,.60,.62,2.20,2.68,oakV);
+B(1.14,1.60,.335,.595,2.68,2.70,oakV);B(1.15,1.16,.42,.50,2.70,2.715,mat.black);
+B(1.14,1.60,.62,.675,2.66,2.68,oakV);B(1.14,1.60,.62,.675,2.18,2.20,oakV);
+B(1.16,1.58,0,.27,2.20,2.42,M(0x2E2F33,.6));
+C(1.37,2.47,.17,.008,.105,mat.white,scene,40);C(1.37,2.47,.035,.105,.125,mat.white,scene,20);
+const y0=.62;
+B(1.195,1.545,y0,y0+.06,2.27,2.585,prt);
+B(1.43,1.52,y0+.025,y0+.05,2.585,2.588,mat.screen,scene,false);
+B(1.30,1.44,y0+.06,y0+.07,2.34,2.52,prtD);B(1.265,1.475,y0+.07,y0+.08,2.325,2.535,mat.black);
+B(1.205,1.25,y0+.06,y0+.365,2.275,2.33,prt);
+B(1.205,1.49,y0+.315,y0+.365,2.275,2.33,prt);
+B(1.33,1.40,y0+.225,y0+.335,2.33,2.385,prtD);
+const sp=new THREE.Mesh(new THREE.CylinderGeometry(.10,.10,.065,32),fil);sp.rotation.z=Math.PI/2;sp.position.set(1.23,y0+.475,2.35);sp.castShadow=true;scene.add(sp);
 const hub=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,.07,16),prtD);hub.rotation.z=Math.PI/2;hub.position.copy(sp.position);scene.add(hub);
 }
 /* ---------- Bureau 120 × 60, contre le mur nord, entre le placard et le pied du lit ---------- */
@@ -399,14 +401,21 @@ const deskL=new THREE.PointLight(0xFFE2B8,.12,2,2);deskL.position.set(1.88,1.0,.
 const deskTop=new THREE.Group();const deskLegs=[];let ocG=null;
 scene.children.slice(_n0).forEach(o=>{if(o.isGroup){ocG=o;return;}if(o.position.y>.6)deskTop.attach(o);else if(o.isMesh)deskLegs.push(o);});
 scene.add(deskTop);
-const PX=5.04,PZ=4.75;
-B(PX-.08,PX+.08,0,.02,PZ-.08,PZ+.08,mat.white);C(PX,PZ,.016,.02,H,mat.oak,scene,12);B(PX-.03,PX+.03,H-.02,H,PZ-.03,PZ+.03,mat.white);
-[[.30,1.6],[.58,2.6],[.86,3.6],[1.14,4.6],[1.42,2.1],[1.70,3.1],[1.98,4.1]].forEach(([y,a],i)=>{const cx=PX+Math.cos(a)*.08,cz=PZ+Math.sin(a)*.08,t=y+.012;C(cx,cz,.10,y,t,mat.white,scene,28);
-  if(i===0){B(cx-.06,cx+.06,t,t+.03,cz-.05,cz+.05,bookCols[0]);B(cx-.055,cx+.05,t+.03,t+.055,cz-.045,cz+.045,bookCols[3]);}
-  else if(i===1||i===5){const r=i===5?.07:.055;C(cx,cz,r,t,t+r*2,mat.pot,scene,16,r*1.15);S(cx,t+r*2+r*.9,cz,r*1.5,r*1.2,r*1.5,i===5?mat.leaf:mat.leaf2);if(i===5)S(cx+.04,t+.08,cz+.05,.05,.07,.05,mat.leaf2);}
-  else if(i===2){B(cx-.07,cx+.07,t,t+.025,cz-.04,cz+.04,mat.white);S(cx-.05,t+.02,cz+.02,.03,.015,.03,mat.white);S(cx+.05,t+.02,cz+.02,.03,.015,.03,mat.white);}
-  else if(i===3){C(cx,cz,.03,t,t+.10,tcMat,scene,16);S(cx,t+.13,cz,.032,.032,.032,mat.white);}
-  else if(i===4){B(cx-.04,cx-.02,t,t+.15,cz-.05,cz+.05,bookCols[4]);B(cx-.015,cx+.005,t,t+.13,cz-.05,cz+.05,bookCols[1]);B(cx+.01,cx+.03,t,t+.14,cz-.05,cz+.05,bookCols[2]);}});
+/* Équilibre du mur est : à droite la grande plante devant la petite fenêtre ; à gauche, dans la ruelle du lit,
+   une grande sansevieria dans un pot terre cuite devant la partie étroite de la grande fenêtre */
+{const blade=M(0x3F6B47,.7),blade2=M(0x5E8A55,.7);
+C(4.98,1.70,.13,0,.34,tcMat,scene,32,.15);C(4.98,1.70,.12,.335,.345,mat.oakDark,scene,24);
+[[0,0,.95,0],[.05,.03,.80,.18],[-.05,.02,.85,-.15],[.02,-.06,.70,.25],[-.03,-.05,.78,-.22],[.07,-.02,.62,.30],[-.07,.05,.66,-.28],[.0,.06,.72,.1],[.04,.07,.58,-.1]].forEach(([dx,dz,h,r],i)=>{
+  const m=new THREE.Mesh(new THREE.BoxGeometry(.045,h,.012),i%2?blade2:blade);m.position.set(4.98+dx,.34+h/2,1.70+dz);m.rotation.set(r*.5,i*.7,r);m.castShadow=true;scene.add(m);});}
+/* Tableau nature sur le trumeau entre les deux fenêtres, au-dessus du radiateur (cadre chêne, environ 50 × 70) */
+const natArt=canvasTex(500,700,(g,w,h)=>{const sky=g.createLinearGradient(0,0,0,h*.55);sky.addColorStop(0,'#E8DCC8');sky.addColorStop(1,'#F3E9DA');g.fillStyle=sky;g.fillRect(0,0,w,h);
+  g.fillStyle='#D9A27E';g.beginPath();g.arc(w*.68,h*.22,w*.09,0,Math.PI*2);g.fill();
+  const hill=(y,col,amp,ph)=>{g.fillStyle=col;g.beginPath();g.moveTo(0,h);for(let x=0;x<=w;x+=5)g.lineTo(x,y+Math.sin(x/w*Math.PI*2+ph)*amp+Math.sin(x/w*Math.PI*5+ph*2)*amp*.35);g.lineTo(w,h);g.fill();};
+  hill(h*.40,'#B9C7AE',h*.05,.4);hill(h*.47,'#93A98A',h*.04,1.6);hill(h*.55,'#6E8A66',h*.035,2.6);
+  g.fillStyle='#C9D3CF';g.fillRect(0,h*.62,w,h*.10);g.fillStyle='rgba(255,255,255,.35)';for(let i=0;i<6;i++)g.fillRect(w*(.15+i*.12),h*(.645+(i%3)*.02),w*.08,2);
+  g.fillStyle='#46613F';for(let i=0;i<14;i++){const x=w*(i/13),bh=h*(.12+(i%4)*.03),y=h*.72;g.beginPath();g.moveTo(x-w*.05,y);g.lineTo(x,y-bh);g.lineTo(x+w*.05,y);g.fill();}
+  g.fillStyle='#55704A';g.fillRect(0,h*.72,w,h*.28);g.fillStyle='#B5755A';g.fillRect(0,h*.92,w,h*.08);});
+B(5.185,5.21,1.13,1.87,3.025,3.525,mat.oak,east);art(.46,.70,natArt,5.183,1.50,3.275,-Math.PI/2,east);
 C(4.70,4.40,.14,0,.38,mat.pot,scene,32,.17);
 S(4.70,.62,4.40,.22,.2,.22,mat.leaf);S(4.61,.86,4.34,.16,.16,.16,mat.leaf2);S(4.78,.92,4.46,.14,.15,.14,mat.leaf);S(4.69,1.08,4.38,.1,.11,.1,mat.leaf2);
 
@@ -516,17 +525,17 @@ function updateWalls(){const p=camera.position;outer.forEach(([s,t])=>setHidden(
 /* Vues */
 const views={
   ensemble:{pos:[7.2,6.4,8.6],target:[1.9,.5,2.8],fit:true,txt:'<strong>Tout le studio.</strong> Les murs devant toi s’effacent quand tu tournes. Passe en Soirée pour l’éclairage d’ambiance, en Cinéma pour l’écran au pied du lit, ou choisis une zone en bas.'},
-  dessus:{pos:[1.95,10.5,2.76],target:[1.95,0,2.75],fit:true,txt:'<strong>Vue de dessus.</strong> Le lit est en long contre le mur nord, tête contre le mur des fenêtres. Trois poteaux en bois dessinent le coin nuit : écran au pied du lit, rideau en lin le long. Le bureau 120 × 60 se glisse entre le placard et le pied du lit. Tout le centre de la pièce reste libre, avec la table ronde et ses trois chaises en triangle.'},
+  dessus:{pos:[1.95,10.5,2.76],target:[1.95,0,2.75],fit:true,txt:'<strong>Vue de dessus.</strong> Le lit est en long contre le mur nord, tête contre le mur des fenêtres. Au plafond : l’écran au pied du lit, le rail du rideau en lin le long du lit, le projecteur au-dessus de la tête. Le bureau 120 × 60 se glisse entre le placard et le pied du lit. Tout le centre de la pièce reste libre, avec la table ronde et ses trois chaises en triangle.'},
   entree:{pos:[-.1,1.6,5.4],target:[-.75,1.15,4.25],txt:'<strong>Entrée.</strong> Le placard du ballon d’eau chaude reste dégagé : il accueille l’aspirateur et la serpillière. Sur sa porte, sans perçage, un miroir de porte et des crochets à chapeaux à passer par-dessus. Le banc à chaussures va contre le mur d’en face, hors du débattement de la porte d’entrée. Au bout du couloir, ton étagère en S cache le tableau électrique : diffuseur pour accueillir, bocal à clés, objets de collection.'},
-  robot:{pos:[2.75,1.45,3.75],target:[1.37,.72,2.43],txt:'<strong>Robot & imprimante 3D.</strong> Contre la cloison au bout du placard coulissant, près de la prise : un meuble Vicco de 50 × 50 cm et 67,5 cm de haut cache la station du Xiaomi X20+. Le robot sort par la fente du bas, droit vers le centre de la pièce. Dessus, la Bambu Lab A1 mini : 50 cm de profondeur, c’est assez pour la course du plateau (39 cm). La porte de la salle d’eau s’ouvre toujours sans le toucher.'},
+  robot:{pos:[2.55,1.35,3.55],target:[1.30,.30,2.43],txt:'<strong>Robot & imprimante 3D.</strong> Contre la cloison au bout du placard coulissant, près de la prise : un meuble Vicco en chêne d’environ 50 × 50 cm cache la station du Xiaomi X20+ derrière sa porte, avec les réservoirs à portée de main. Le robot dort dans la niche ouverte du bas et sort droit vers le centre de la pièce. Sur le plateau à rebord, la Bambu Lab A1 mini : environ 46 cm à l’intérieur, assez pour la course du plateau (39 cm). La porte de la salle d’eau s’ouvre toujours sans le toucher.'},
   lecture:{pos:[2.2,1.55,4.5],target:[.25,1.0,3.5],txt:'<strong>Coin lecture.</strong> Fauteuil en lin et tabouret en chêne tournés l’un vers l’autre, sur un tapis demi-lune bordé de terre cuite. Au-dessus, une grande tenture tissée aux couleurs de la pièce, suspendue à une tringle en bois sur crochets adhésifs.'},
-  nuit:{pos:[2.1,2.15,3.7],target:[4.0,.6,.65],txt:'<strong>Coin nuit.</strong> Lit tête contre le mur des fenêtres, le long du mur nord : plus de radiateur près de l’oreiller. Une table en C en chêne glisse son pied sous le lit, côté pièce, avec la petite lampe terre cuite. Trois poteaux en bois tenus par pression entre sol et plafond, sans perçage : un rideau en lin court du pied du lit jusqu’à la fenêtre. Il est tiré le soir (passe en Soirée) et poussé contre la fenêtre la journée. Le projecteur attend sur une petite tablette vissée au poteau côté tête.'},
-  repas:{pos:[2.2,1.8,4.3],target:[4.3,.9,3.0],txt:'<strong>Repas.</strong> Trois chaises en triangle : deux côté fenêtre, une seule côté pièce en terre cuite, qui casse l’harmonie. On circule librement des deux côtés de la table, entre le coin nuit et la cuisine. La grande plante reste devant la petite fenêtre.'},
-  bureau:{pos:[2.35,1.6,2.15],target:[2.38,.95,.1],txt:'<strong>Bureau.</strong> Nouveau plateau de 120 × 60 sur ton piètement assis-debout à deux pieds, contre le mur nord, avec le radiateur dessous. Il gagne 16 cm côté placard et 10 cm de profondeur. À droite, le pied du lit et le poteau de l’écran. Il reste à hauteur assise, chaise rangée dessous : passe en Travail pour la sortir.'},
+  nuit:{pos:[2.35,1.6,3.75],target:[4.0,.65,.9],txt:'<strong>Coin nuit.</strong> Lit tête contre le mur des fenêtres. Un rail de rideau au plafond fait passer le rideau en lin à 45 cm du lit, ce qui laisse une ruelle pour se lever, avec une descente de lit 150 × 60 à poils ras et sans franges (le robot passe dessus). Rideau tiré le soir (passe en Soirée) ; le jour, il se range au pied du lit pour laisser passer la lumière de la fenêtre. Table en C et lampe terre cuite près de la tête, et une grande sansevieria en pot terre cuite devant la partie étroite de la fenêtre, qui répond à la grande plante de l’autre côté. Le fil de la boule en papier passe par un petit crochet au plafond, 30 cm côté pièce, pour ne pas toucher le rideau.'},
+  repas:{pos:[2.2,1.8,4.3],target:[4.3,.9,3.0],txt:'<strong>Repas.</strong> Trois chaises en triangle : deux côté fenêtre, une seule côté pièce en terre cuite, qui casse l’harmonie. Entre les deux fenêtres, au-dessus du radiateur, un paysage de collines et de forêt dans un cadre en chêne, qui fait entrer le jardin dans la pièce. La grande plante reste devant la petite fenêtre ; on circule librement des deux côtés de la table.'},
+  bureau:{pos:[2.35,1.6,2.15],target:[2.38,.95,.1],txt:'<strong>Bureau.</strong> Nouveau plateau de 120 × 60 sur ton piètement assis-debout à deux pieds, contre le mur nord, avec le radiateur dessous. Il gagne 16 cm côté placard et 10 cm de profondeur. À droite, le pied du lit, avec l’écran roulé au plafond. Il reste à hauteur assise, chaise rangée dessous : passe en Travail pour la sortir.'},
   cuisine:{pos:[2.7,1.75,3.0],target:[2.8,.9,5.3],txt:'<strong>Cuisine.</strong> 148 cm à côté de l’évier : meuble 60 cm à 3 tiroirs sous une plaque à induction 2 feux (30 cm), coulissant 20 cm et fileuse, puis le frigo. Sans four : tout le bas sert au rangement, avec en plus les tiroirs sous l’égouttoir. Air fryer Ninja MAX PRO champagne et or sur le plan, dégagé du mur pour respirer. Plan chêne de 86 × 60 cm.'},
   sdb:{pos:[1.9,3.1,2.9],target:[-.5,.7,.9],hide:['bath'],txt:'<strong>Salle d’eau.</strong> Rien n’est percé : barre de rideau télescopique, étagère d’angle à pression dans la douche pour les gels et l’enceinte étanche. Vasque collée à la cloison de la douche, lave-linge calé dans l’angle. Entre les deux, un meuble à linge en chêne à bac basculant, à hauteur du plan vasque : Le miroir est décalé vers la douche : à droite, un grand vase d’eucalyptus posé sur le meuble à linge fait contrepoids et rend le décalage volontaire. Parfums, crèmes et diffuseur sur son plateau, tapis de bain terre cuite.'},
   wc:{pos:[-.55,2.35,1.25],target:[-.6,.8,3.0],hide:['bath'],txt:'<strong>WC.</strong> Murs bicolores : papier peint terre cuite en bas jusqu’à 1,05 m, fine baguette en chêne, blanc au-dessus. Étagère colonne blanc et chêne à droite des toilettes : magazines à portée de main, papier toilette en vue, parfum et plantes. Tableau face au trône, à hauteur des yeux une fois assis. Dérouleur sur pied : rien n’est percé.'},
-  cinema:{pos:[5.02,1.42,1.18],target:[3.0,1.38,.70],txt:'<strong>Mode cinéma.</strong> Rideaux tirés, rideau en lin fermé : le coin nuit devient une petite salle. L’écran manuel de 152 cm pend par ses deux œillets à la traverse en bois entre les deux poteaux du pied du lit. On le tire vers le bas devant le bureau, à environ 1,85 m de l’oreiller. Le projecteur, sur sa tablette vissée au poteau au-dessus de ta tête, éclaire l’écran sans que tu fasses d’ombre.'}
+  cinema:{pos:[5.02,1.42,1.18],target:[3.0,1.38,.70],txt:'<strong>Mode cinéma.</strong> Rideaux tirés, rideau en lin fermé : le coin nuit devient une petite salle. L’écran manuel de 152 cm est accroché au plafond au pied du lit ; on le tire vers le bas devant le bureau, à environ 1,85 m de l’oreiller. Le projecteur est fixé au plafond au-dessus de la tête de lit, pile dans l’axe de l’écran : pas d’ombre et pas de correction en largeur.'}
 };
 const caption=document.getElementById('caption'),captitle=document.getElementById('captitle'),capbox=document.getElementById('capbox'),captoggle=document.getElementById('captoggle');
 function setCaption(t){const m=t.match(/^<strong>(.*?)<\/strong>\s*/);captitle.textContent=m?m[1].replace(/\.$/,''):'';caption.innerHTML=m?t.slice(m[0].length):t;}
@@ -562,7 +571,7 @@ const tcK=wpTex.clone();tcK.needsUpdate=true;tcK.wrapS=tcK.wrapT=THREE.RepeatWra
 kitWall.forEach(m=>{m.userData.mat=wpKitTC;if(m.material!==ghost)m.material=wpKitTC;});
 function applyLights(){
   setCurtains(lv.cur);
-  scr.scale.y=Math.max(.02,lv.scr);priv.scale.x=(.28+1.61*lv.cur)/PSPAN;
+  scr.scale.y=Math.max(.02,lv.scr);priv.scale.x=(.30+1.81*lv.cur)/PSPAN;
   const glow=Math.max(0,(lv.scr-.6)/.4);screenMat.emissiveIntensity=glow*1.1;screenLight.intensity=glow*.6;projL.intensity=glow*1.6;
   sun.intensity=lv.sun;hemi.intensity=lv.hemi;fill.intensity=lv.fill;pend.intensity=lv.pend;lampL.intensity=lv.lampL;floorL.intensity=lv.floorL;
   deskL.intensity=lv.desk;underL.intensity=lv.under;kitL.intensity=lv.kit;wallL.intensity=lv.wallk;readL.intensity=lv.floorL*.6;lanternL.intensity=lv.hemi*.5;lampR.intensity=lv.lampL;mat.lamp.emissiveIntensity=lv.emis;
